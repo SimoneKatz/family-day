@@ -1,48 +1,28 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Eine Überraschung für dich</title>
-<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0f3024;color:#FFF4E6;font-family:Georgia,"Times New Roman",serif;text-align:center}
-main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#285f4a,#184534 55%,#0f3024)}
-h1{font-size:30px;font-style:italic;color:#F6DC94;margin:0 0 28px;line-height:1.3}p{font-size:20px;line-height:1.5;margin:26px 0 0;min-height:60px}
-button{border:0;background:none;padding:0;cursor:pointer;animation:w 2.2s infinite;-webkit-tap-highlight-color:transparent}button:disabled{animation:none}#m{overflow:hidden;position:relative}h1,p{transition:opacity .5s}#w{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#FFF6D0,#F6DC94 45%,#c98a2e);opacity:0;pointer-events:none;z-index:3}
-@keyframes w{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}@keyframes p{to{transform:scale(1.06)}}
-#z{display:none;min-height:100dvh;background:#0b1a13;align-items:center;justify-content:center}#z>*{display:block;max-width:100%;max-height:100dvh}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></head><body>
-<main id="m"><h1>Da ist etwas<br>für dich drin!</h1><button id="b" aria-label="Geschenk öffnen"><svg id="g" width="210" height="210" viewBox="0 0 210 210" overflow="visible"><defs><radialGradient id="l"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".35" stop-color="#FFD978" stop-opacity=".8"/><stop offset="1" stop-color="#FFD978" stop-opacity="0"/></radialGradient></defs><g id="box"><circle id="licht" cx="105" cy="85" r="150" fill="url(#l)" opacity="0"/><rect x="25" y="85" width="160" height="110" rx="8" fill="#96274f"/><g id="band"><rect x="91" y="85" width="28" height="110" fill="#EBC76B"/></g><g id="deckel"><rect x="15" y="62" width="180" height="38" rx="7" fill="#C4487A"/><rect id="dband" x="91" y="62" width="28" height="38" fill="#EBC76B"/></g></g><g id="schleife" fill="none" stroke="#EBC76B" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"><path id="el"/><path id="er"/><path id="sl"/><path id="sr"/><ellipse id="kn" cx="105" cy="61" rx="12" ry="10" fill="#F6DC94" stroke="none"/></g><g id="st" fill="#F6DC94"></g></svg></button><p id="t">Tipp auf das Geschenk!</p></main><div id="z"></div><div id="w"></div>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c1a13"><title>Eine Überraschung für dich</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0c1a13;overflow:hidden;font-family:Georgia,"Times New Roman",serif;text-align:center;-webkit-tap-highlight-color:transparent}
+#hg{position:fixed;inset:-8%;width:116%;height:116%;filter:blur(28px) brightness(.8)}
+#b{position:fixed;inset:0;margin:auto;width:min(100vw,56.25vh);height:min(100vh,177.78vw);width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;container-type:size;display:block;-webkit-user-select:none;user-select:none}
+#b img,#b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s;pointer-events:none}video{opacity:0}
+.an{opacity:1!important}h1,#t{position:absolute;left:0;right:0;margin:0;padding:0 6%;transition:opacity .4s;pointer-events:none}
+h1{top:6.5%;font-size:9.6cqw;line-height:1.22;font-style:italic;color:#FFE9B0;text-shadow:0 .4cqw 2.6cqw #0a1a10,0 0 1.2cqw #0a1a10}
+#t{bottom:7.5%;font-size:5.9cqw;line-height:1.35;color:#5b1030;font-weight:700;animation:p 1.9s ease-in-out infinite}@keyframes p{50%{transform:translateY(-1.1cqw)}}
+.weg h1,.weg #t{opacity:0}#n{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));border:0;border-radius:99px;padding:11px 17px;font:600 15px Georgia,serif;background:rgba(12,26,19,.78);color:#FFE9B0;opacity:0;visibility:hidden;transition:opacity .6s}#n.da{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){#t{animation:none}}</style></head><body><canvas id="hg" width="27" height="48" aria-hidden="true"></canvas>
+<button id="b" aria-label="Geschenk öffnen"><img id="i" src="start.jpg" alt=""><video id="s" src="start.mp4" muted loop autoplay playsinline preload="auto"></video><video id="v" playsinline preload="auto"></video><h1>Da ist etwas<br>für dich drin!</h1><p id="t" role="status">Tipp auf das Geschenk!</p></button><button id="n">↻ Nochmal</button>
 <script>
-const b=document.getElementById('b'),t=document.getElementById('t'),k=location.hash.slice(1);
-const roh=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-let lade;const hol=()=>lade||(lade=fetch('geschenk.bin').then(r=>{if(!r.ok)throw Error('netz');return r.arrayBuffer()}).catch(e=>{lade=null;throw e}));
-if(!k){b.disabled=true;t.textContent='Bitte scann den Code auf deinem Gutschein.'}else hol().catch(()=>{});
-const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gl=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},set=(i,o)=>{for(const n in o)$(i).setAttribute(n,o[n])};
-// Schleife: p = 0 gebunden, 1 aufgezogen; fall = 0 bis 1 Band faellt
-function schleife(p,fall){const q=gl(p),f=1-q;
- const oese=v=>{const P=[[0,0],[-30,0],[-57,-17],[-47,-36],[-37,-55],[-3,-32],[0,0]].map(([x,y])=>(105+v*x*f*(1+.25*q)).toFixed(1)+' '+(62+y*f*f).toFixed(1));return`M${P[0]}C${P[1]} ${P[2]} ${P[3]}C${P[4]} ${P[5]} ${P[6]}`};
- const ende=v=>{const x=-34-104*q,y=34-52*q+(p>0&&p<1?3*Math.sin(p*30):0);return`M105 62Q${105+v*(-8-52*q)} ${92-24*q} ${105+v*x} ${62+y}`};
- $('el').style.display=$('er').style.display=q>.97?'none':'';
- const g=fall*fall*330,o=1-gl(fall*1.3-.3);
- set('el',{d:oese(1)});set('er',{d:oese(-1)});
- set('sl',{d:ende(1),transform:`translate(${-30*fall} ${g}) rotate(${-50*fall} 60 62)`,opacity:o});
- set('sr',{d:ende(-1),transform:`translate(${30*fall} ${g}) rotate(${50*fall} 150 62)`,opacity:o});
- const n=1-gl(p*3-2);set('kn',{rx:12*n,ry:10*n});
- set('band',{transform:`translate(0 ${g*.7})`,opacity:1-gl(fall*1.6)});set('dband',{opacity:1-gl(fall*2.2)})}
-const sterne=Array.from({length:40},(_,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d','M0-10 2.6-3.2 9.5-3.1 4.1 1.2 5.9 8.1 0 4.2-5.9 8.1-4.1 1.2-9.5-3.1-2.6-3.2z');$('st').appendChild(e);return{e,a:-Math.PI*(.06+.88*((i*.618)%1)),v:130+(i*67)%200,g:.6+(i%5)*.35,d:(i%6)*.05}});
-function oeffnen(p){set('deckel',{transform:`translate(${70*p} ${-330*p*p-60*p}) rotate(${48*p} 105 80)`,opacity:1-gl(p*2-1)});set('licht',{opacity:gl(p*1.6),r:90+190*gl(p)});
- for(const s of sterne){const u=Math.max(0,(p-s.d)/(1-s.d));s.e.setAttribute('transform',`translate(${105+Math.cos(s.a)*s.v*u*1.2} ${80+Math.sin(s.a)*s.v*u*1.7+110*u*u}) rotate(${u*300}) scale(${s.g})`);s.e.setAttribute('opacity',u<=0?0:Math.min(1,u*8)*(1-gl(u*3-2)))}}
-const lauf=(ms,f)=>new Promise(r=>{let s;const n=t=>{s??=t;const p=Math.min(1,(t-s)/ms);f(p);p<1?requestAnimationFrame(n):r()};requestAnimationFrame(n)});
-const wackeln=p=>set('box',{transform:`rotate(${7*Math.sin(p*Math.PI*6)*Math.sin(p*Math.PI)} 105 195) translate(0 ${-7*Math.abs(Math.sin(p*Math.PI*3))})`});
-schleife(0,0);oeffnen(0);
-async function laden(){let d;try{d=new Uint8Array(await hol())}catch(e){throw'Das Internet klemmt gerade. Tipp bitte nochmal!'}
- try{const s=await crypto.subtle.importKey('raw',roh(k),'AES-GCM',false,['decrypt']);
-  const o=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},s,d.slice(12)));
-  const video=o[0]===1,u=URL.createObjectURL(new Blob([o.slice(1)],{type:video?'video/mp4':'image/jpeg'})),e=document.createElement(video?'video':'img');
-  if(video){e.muted=true;e.defaultMuted=true;e.loop=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.controls=false}else e.alt='Deine Überraschung';
-  e.src=u;return{e,video}}catch(e){throw'Der Code ist nicht ganz angekommen. Bitte scann ihn nochmal.'}}
-b.onclick=async()=>{b.disabled=true;t.style.opacity=0;let da=false;const l=laden();l.then(()=>da=true,()=>{});
- try{if(!ruhig){await lauf(1500,p=>schleife(p,0));await lauf(650,p=>schleife(1,p))}
-  if(!da){t.textContent='Einen kleinen Moment …';t.style.opacity=1}
-  const{e,video}=await l;t.style.opacity=0;
-  if(!ruhig){await lauf(900,wackeln);document.querySelector('h1').style.opacity=0;await lauf(1700,p=>{oeffnen(p);$('w').style.opacity=gl(p*2.6-1.6)})}
-  $('z').appendChild(e);$('m').style.display='none';$('z').style.display='flex';if(video)e.play().catch(()=>{e.controls=true});
-  if(!ruhig)await lauf(900,p=>{$('w').style.opacity=1-gl(p)})
- }catch(m){schleife(0,0);wackeln(0);oeffnen(0);$('w').style.opacity=0;b.disabled=false;t.textContent=typeof m==='string'?m:'Das hat nicht geklappt. Tipp bitte nochmal!';t.style.opacity=1}};
+const $=i=>document.getElementById(i),b=$('b'),t=$('t'),s=$('s'),v=$('v'),n=$('n'),k=location.hash.slice(1),FOTO=24.2;
+s.muted=true;s.addEventListener('playing',()=>s.classList.add('an'));s.play().catch(()=>{});
+const roh=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const NETZ='Das Internet klemmt gerade. Tipp bitte nochmal!',CODE='Der Code ist nicht ganz angekommen. Bitte scann ihn nochmal.';
+let bereit=false,lade=null,offen=false;
+const laden=()=>lade||(lade=(async()=>{let d;try{const r=await fetch('geschenk.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}catch(e){throw NETZ}
+ try{const c=await crypto.subtle.importKey('raw',roh(k),'AES-GCM',false,['decrypt']),o=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},c,d.slice(12)));v.src=URL.createObjectURL(new Blob([o.slice(1)],{type:'video/mp4'}));v.load();bereit=true}catch(e){throw CODE}})().catch(e=>{lade=null;throw e}));
+if(k)laden().catch(()=>{});else{b.disabled=true;t.textContent='Bitte scann den Code auf deinem Gutschein.'}
+v.addEventListener('playing',()=>{v.classList.add('an');b.classList.add('weg');setTimeout(()=>s.pause(),400)});
+v.addEventListener('ended',()=>{v.muted=true;v.currentTime=FOTO;v.play().catch(()=>{});n.classList.add('da')});
+const los=()=>{v.muted=false;return v.play().catch(()=>{offen=false;t.textContent='Tipp bitte noch einmal!'})};
+b.onclick=async()=>{if(offen)return;offen=true;if(bereit)return los();t.textContent='Einen kleinen Moment …';try{await laden();await los()}catch(e){offen=false;t.textContent=e===CODE?CODE:NETZ}};
+n.onclick=()=>{n.classList.remove('da');v.muted=false;v.currentTime=0;v.play().catch(()=>{})};
+// weicher Rand in den Farben des Films, falls das Handy ein anderes Format hat
+const c=$('hg').getContext('2d');const mal=()=>{const q=v.classList.contains('an')?v:s.classList.contains('an')?s:$('i');try{c.drawImage(q,0,0,27,48)}catch(e){}};$('i').onload=mal;mal();setInterval(mal,120);
 </script></body></html>
