@@ -14,14 +14,14 @@ const $=i=>document.getElementById(i),b=$('b'),t=$('x'),s=$('s'),v=$('v'),n=$('n
 s.muted=true;s.addEventListener('playing',()=>s.classList.add('an'));s.play().catch(()=>{});
 const roh=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const NETZ='Das Internet klemmt gerade. Tipp bitte nochmal!',CODE='Der Code ist nicht ganz angekommen. Bitte scann ihn nochmal.';
-let bereit=false,lade=null,offen=false;
-const laden=()=>lade||(lade=(async()=>{let d;try{const r=await fetch('geschenk.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}catch(e){throw NETZ}
+let proz=0;const zeig=()=>{if(offen&&!bereit)t.textContent='Gleich geht’s los'+(proz?' … '+proz+' %':' …')};let bereit=false,lade=null,offen=false;
+const laden=()=>lade||(lade=(async()=>{let d;const st=new AbortController();let u;const uhr=()=>{clearTimeout(u);u=setTimeout(()=>st.abort(),15000)};try{uhr();const r=await fetch('geschenk.bin',{signal:st.signal});if(!r.ok)throw 0;const g=+r.headers.get('content-length')||0,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;uhr();p.push(value);n+=value.length;proz=g?Math.min(99,n/g*100|0):0;zeig()}d=new Uint8Array(n);let o=0;for(const x of p){d.set(x,o);o+=x.length}}catch(e){throw NETZ}finally{clearTimeout(u);proz=0}
  try{const c=await crypto.subtle.importKey('raw',roh(k),'AES-GCM',false,['decrypt']),o=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},c,d.slice(12)));v.src=URL.createObjectURL(new Blob([o.slice(1)],{type:'video/mp4'}));v.load();bereit=true}catch(e){throw CODE}})().catch(e=>{lade=null;throw e}));
 if(k)laden().catch(()=>{});else{b.disabled=true;t.textContent='Bitte scann den Code auf deinem Gutschein.'}
 v.addEventListener('playing',()=>{v.classList.add('an');b.classList.add('weg');setTimeout(()=>s.pause(),400)});
 v.addEventListener('ended',()=>{v.muted=true;v.currentTime=FOTO;v.play().catch(()=>{});n.classList.add('da')});
 const los=()=>{v.muted=false;return v.play().catch(()=>{offen=false;t.textContent='Tipp bitte noch einmal!'})};
-b.onclick=async()=>{if(offen)return;offen=true;if(bereit)return los();t.textContent='Einen kleinen Moment …';try{await laden();await los()}catch(e){offen=false;t.textContent=e===CODE?CODE:NETZ}};
+b.onclick=async()=>{if(offen)return;offen=true;if(bereit)return los();zeig();try{await laden();await los()}catch(e){offen=false;t.textContent=e===CODE?CODE:NETZ}};
 n.onclick=()=>{n.classList.remove('da');v.muted=false;v.currentTime=0;v.play().catch(()=>{})};
 // weicher Rand in den Farben des Films, falls das Handy ein anderes Format hat
 const c=$('hg').getContext('2d');const mal=()=>{const q=v.classList.contains('an')?v:s.classList.contains('an')?s:$('i');try{c.drawImage(q,0,0,27,48)}catch(e){}};$('i').onload=mal;mal();setInterval(mal,120);
